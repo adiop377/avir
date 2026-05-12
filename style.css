@@ -828,5 +828,50 @@ body, html {
 
 .hidden { display: none !important; }
 
+/* =========================================
+   MOBILE RESPONSIVENESS
+   ========================================= */
+@media (max-width: 768px) {
+    /* Stage 1 */
+    .terminal-content { font-size: 1.2rem; padding: 0 15px; }
+    #bypass-btn { padding: 12px 25px; font-size: 0.9rem; }
+
+    /* Stage 2 */
+    .universe-title { font-size: 2rem; top: 12%; width: 100%; text-align: center; }
+    .universe-subtitle { font-size: 0.9rem; top: calc(12% + 3rem); width: 100%; text-align: center; padding: 0 10px; }
+    
+    .orb[data-id="1"] { top: 25% !important; left: 20% !important; }
+    .orb[data-id="2"] { top: 65% !important; left: 15% !important; }
+    .orb[data-id="3"] { top: 32% !important; left: 80% !important; }
+    .orb[data-id="4"] { top: 72% !important; left: 85% !important; }
+
+    .core-heart { font-size: 3.5rem; }
+    .core-shield { width: 110px; height: 110px; }
+    .core-label { font-size: 0.8rem; }
+
+    /* Modal */
+    .modal-content { width: 92%; padding: 20px; }
+    .memory-image-container { height: 220px; }
+    #modal-title { font-size: 1.5rem; }
+    #modal-desc { font-size: 1rem; }
+
+    /* Stage 3 */
+    .title-large { font-size: 2.2rem; margin-top: 20px; }
+    
+    .cake-container { margin: 40px auto; transform: scale(0.85); }
+    .wish-photo-container { width: 140px; height: 190px; }
+    .cake-title { font-size: 2rem; margin-bottom: 40px; }
+
+    .slides { height: 300px; }
+    .prev-slide, .next-slide { padding: 10px; font-size: 18px; }
+    
+    .text-section { margin: 30px auto; gap: 20px; }
+    .wishes-container, .journey-container { padding: 25px 15px; }
+    .section-title { font-size: 1.8rem; margin-bottom: 15px; }
+    .wish-text, .journey-text { font-size: 1.05rem; }
+
+    .signature { font-size: 1.2rem; margin-top: 30px; margin-bottom: 30px; }
+}
+
 
 
