@@ -12,10 +12,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Memory Data
     const memories = {
-        1: { img: 'couple.png', title: 'The Spark', desc: 'That random Discord interaction... little did I know you would become my whole world.' },
-        2: { img: 'https://images.unsplash.com/photo-1513151233558-d860c5398176?q=80&w=800', title: 'The Bond', desc: 'Late-night calls, listening to songs together, and sharing every small detail of our days.' },
-        3: { img: 'https://images.unsplash.com/photo-1530103043960-ef38714abb15?q=80&w=800', title: 'The Distance', desc: 'Miles apart while you are at the hostel, yet you are the closest person to my heart.' },
-        4: { img: 'holding-hands.png', title: 'The Promise', desc: 'No matter the distance, my hand is always holding yours. Waiting for the day I can finally hold it for real.' }
+        1: { img: 'virtual-connection.png', title: 'The Screen Spark', desc: 'Across miles and time zones, a simple text turned into hours of talking. Who knew a screen could hold so much warmth?' },
+        2: { img: 'midnight-calls.png', title: 'Midnight Echoes', desc: 'Falling asleep on video calls, sharing our days, and talking about everything and nothing. The distance fades when I hear your voice.' },
+        3: { img: 'holding-hands.png', title: 'The Reunion', desc: 'After months of waiting, airports, and count-down apps, finally sitting across from you and holding your hand. The distance vanishes in a second.' },
+        4: { img: 'couple.png', title: 'The Future Promise', desc: 'A promise that one day there will be no distance, no goodbyes, and every birthday will be celebrated right next to each other.' }
     };
 
     // --- PARALLAX EFFECT ---
@@ -114,12 +114,12 @@ document.addEventListener('DOMContentLoaded', () => {
         function drawStars() {
             ctx.clearRect(0, 0, width, height);
             ctx.fillStyle = '#fff';
-            
+
             for (let i = 0; i < stars.length; i++) {
                 const s = stars[i];
                 s.x += s.vx / 100;
                 s.y += s.vy / 100;
-                
+
                 if (s.x < 0 || s.x > width) s.vx = -s.vx;
                 if (s.y < 0 || s.y > height) s.vy = -s.vy;
 
@@ -147,7 +147,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const rect = orbElement.getBoundingClientRect();
         const orbX = rect.left + rect.width / 2;
         const orbY = rect.top + rect.height / 2;
-        
+
         const coreX = window.innerWidth / 2;
         const coreY = window.innerHeight / 2;
 
@@ -157,13 +157,13 @@ document.addEventListener('DOMContentLoaded', () => {
         line.setAttribute('x2', coreX);
         line.setAttribute('y2', coreY);
         line.setAttribute('class', 'beam-line');
-        
+
         beamLayer.appendChild(line);
-        try { beamSound.play(); } catch(e){}
+        try { beamSound.play(); } catch (e) { }
     }
 
     orbs.forEach(orb => {
-        orb.addEventListener('click', function() {
+        orb.addEventListener('click', function () {
             const id = this.getAttribute('data-id');
             const data = memories[id];
 
@@ -175,11 +175,11 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!this.classList.contains('collected')) {
                 this.classList.add('collected');
                 orbsCollected++;
-                try { unlockSound.play(); } catch(e){}
-                
+                try { unlockSound.play(); } catch (e) { }
+
                 // Draw energy beam to core
                 drawBeam(this);
-                
+
                 coreLabel.textContent = `LOCKED (${orbsCollected}/${totalOrbs})`;
 
                 if (orbsCollected === totalOrbs) {
@@ -199,7 +199,7 @@ document.addEventListener('DOMContentLoaded', () => {
             coreLabel.textContent = "READY. CLICK TO OPEN.";
             finalCore.classList.remove('locked');
             finalCore.classList.add('unlocked');
-            
+
             // Core starts pulsing faster
             finalCore.style.transform = 'translate(-50%, -50%) scale(1.1)';
 
@@ -209,7 +209,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function triggerFinale() {
         const finaleScreen = document.getElementById('finale-screen');
-        
+
         universeScreen.classList.remove('active');
         finaleScreen.classList.add('active');
 
@@ -221,7 +221,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         function randomInRange(min, max) { return Math.random() * (max - min) + min; }
 
-        const interval = setInterval(function() {
+        const interval = setInterval(function () {
             const timeLeft = animationEnd - Date.now();
             if (timeLeft <= 0) return clearInterval(interval);
 
@@ -258,27 +258,27 @@ document.addEventListener('DOMContentLoaded', () => {
     function showSlide(index) {
         if (slides.length === 0) return;
         const dots = document.querySelectorAll('.dot');
-        
+
         slides[slideIndex].classList.remove('active');
-        if(dots[slideIndex]) dots[slideIndex].classList.remove('active');
+        if (dots[slideIndex]) dots[slideIndex].classList.remove('active');
 
         slideIndex = index;
         if (slideIndex >= slides.length) slideIndex = 0;
         if (slideIndex < 0) slideIndex = slides.length - 1;
 
         slides[slideIndex].classList.add('active');
-        if(dots[slideIndex]) dots[slideIndex].classList.add('active');
+        if (dots[slideIndex]) dots[slideIndex].classList.add('active');
     }
 
     // --- Cake Cutting Logic ---
     const cake = document.getElementById('cake');
     if (cake) {
-        cake.addEventListener('click', function() {
+        cake.addEventListener('click', function () {
             if (!this.classList.contains('cut')) {
                 this.classList.add('cut');
-                
+
                 // Play unlock sound or another effect
-                try { unlockSound.play(); } catch(e){}
+                try { unlockSound.play(); } catch (e) { }
 
                 // Trigger confetti blast from the cake center
                 const rect = this.getBoundingClientRect();
